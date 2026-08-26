@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="description" content="نموذج تصميم مقترح — غير رسمي.">
+<title>شمعة — قاعدة المعرفة التربوية العربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A2116;
+  --ink-2:#11331F;
+  --ink-3:#1B4A2E;
+  --paper:#F7F4EA;
+  --paper-2:#EFEADB;
+  --paper-3:#E3DCC8;
+  --lime:#9DC53A;
+  --lime-hi:#C4E85C;
+  --brass:#B08D3F;
+  --brass-hi:#D9B45E;
+  --clay:#8C4A32;
+  --text:#0E2419;
+  --muted:#5E6B5F;
+  --muted-2:#8A9489;
+  --line:rgba(10,33,22,.12);
+  --line-dark:rgba(247,244,234,.14);
+  --display:'Amiri', 'Times New Roman', serif;
+  --body:'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --maxw:1240px;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.24;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- utility bar ---------- */
+.util{background:var(--ink);color:rgba(247,244,234,.62);font-size:12.5px;letter-spacing:.02em;border-bottom:1px solid var(--line-dark)}
+.util .wrap{display:flex;align-items:center;justify-content:space-between;height:42px}
+.util-l,.util-r{display:flex;align-items:center;gap:26px}
+.util a{transition:color .25s}
+.util a:hover{color:var(--lime-hi)}
+.util .lang{color:var(--paper);border-bottom:1px solid var(--lime);padding-bottom:1px}
+.pill{background:var(--lime);color:var(--ink);padding:5px 15px;border-radius:99px;font-weight:600;font-size:12.5px;transition:.25s}
+.pill:hover{background:var(--lime-hi);color:var(--ink)}
+
+/* ---------- header ---------- */
+header{background:var(--ink);color:var(--paper);position:relative;z-index:40}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;gap:40px}
+.brand{display:inline-flex;align-items:center;flex:none;transition:opacity .25s}
+.brand:hover{opacity:.82}
+.logo{height:50px;width:auto;display:block}
+footer .logo{height:46px}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a{
+  font-size:14.5px;font-weight:500;padding:10px 16px;border-radius:6px;
+  color:rgba(247,244,234,.82);transition:.22s;position:relative;
+}
+nav.main a:hover{color:var(--paper);background:rgba(247,244,234,.07)}
+nav.main a.on{color:var(--ink);background:var(--lime)}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--ink);color:var(--paper);position:relative;overflow:hidden;
+  padding:74px 0 92px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;opacity:.16;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(157,197,58,.5), transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(176,141,63,.42), transparent 46%);
+}
+.hero-graph{
+  position:absolute;top:-14%;left:-7%;width:min(680px,58vw);height:auto;
+  opacity:.17;pointer-events:none;z-index:1;
+  animation:drift 34s ease-in-out infinite;
+}
+@keyframes drift{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(14px,-18px)}
+}
+.hero-graph .edge{
+  stroke:var(--lime);stroke-width:1;fill:none;
+  stroke-dasharray:5 7;
+  animation:flow 9s linear infinite;
+}
+.hero-graph .edge.slow{animation-duration:15s}
+.hero-graph .edge.faint{stroke:var(--brass-hi);opacity:.6}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.hero-graph .node{fill:var(--lime-hi);animation:node 5.5s ease-in-out infinite}
+.hero-graph .node.b{fill:var(--brass-hi)}
+.hero-graph .ring{fill:none;stroke:var(--lime-hi);stroke-width:1;opacity:.45}
+@keyframes node{0%,100%{opacity:.95}50%{opacity:.35}}
+.hero .wrap{position:relative;z-index:2}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.2em;color:var(--lime-hi);font-weight:600;
+  border:1px solid rgba(157,197,58,.34);border-radius:99px;padding:7px 17px;margin-bottom:26px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--lime-hi);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+h1.hero-t{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(34px,4.5vw,60px);line-height:1.24;letter-spacing:-.01em;
+  max-width:none;text-wrap:balance;
+}
+h1.hero-t .hl{color:var(--lime-hi);position:relative;white-space:nowrap}
+h1.hero-t .hl::after{
+  content:'';position:absolute;bottom:.1em;right:0;width:100%;height:.09em;
+  background:rgba(157,197,58,.4);
+}
+.hero-sub{
+  font-size:18.5px;color:rgba(247,244,234,.74);max-width:56ch;margin-top:24px;font-weight:300;
+}
+
+/* search */
+.search-zone{margin-top:44px;max-width:820px}
+.search-box{
+  display:flex;align-items:stretch;background:var(--paper);border-radius:10px;overflow:hidden;
+  box-shadow:0 28px 70px -22px rgba(0,0,0,.62);
+  border:1px solid rgba(247,244,234,.18);
+}
+.search-box input{
+  flex:1;border:0;outline:0;font-family:var(--body);font-size:17px;
+  padding:22px 26px;background:transparent;color:var(--text);
+}
+.search-box input::placeholder{color:var(--muted-2)}
+.search-box button{
+  border:0;background:var(--ink-3);color:var(--paper);padding:0 34px;cursor:pointer;
+  font-family:var(--body);font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px;
+  transition:background .25s;
+}
+.search-box button:hover{background:var(--lime);color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;align-items:center}
+.filters .lbl{font-size:13px;color:rgba(247,244,234,.5);margin-left:6px}
+.chip{
+  font-size:13px;padding:6px 15px;border-radius:99px;cursor:pointer;
+  border:1px solid rgba(247,244,234,.2);color:rgba(247,244,234,.78);
+  background:transparent;font-family:var(--body);transition:.22s;
+}
+.chip:hover{border-color:var(--lime);color:var(--lime-hi)}
+.chip.on{background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:600}
+.adv{font-size:13.5px;color:rgba(247,244,234,.56);margin-top:16px;display:inline-block;border-bottom:1px dashed rgba(247,244,234,.3);padding-bottom:2px;transition:.22s}
+.adv:hover{color:var(--lime-hi);border-color:var(--lime-hi)}
+
+.hero-acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:8px;
+  font-size:15px;font-weight:600;font-family:var(--body);cursor:pointer;transition:.25s;border:1px solid transparent;
+}
+.btn-solid{background:var(--lime);color:var(--ink)}
+.btn-solid:hover{background:var(--lime-hi);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(247,244,234,.28);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--paper);background:rgba(247,244,234,.07)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--ink-3);transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--ink);background:rgba(10,33,22,.04)}
+
+/* ---------- stats ---------- */
+.stats{background:var(--ink-2);color:var(--paper);border-top:1px solid var(--line-dark)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:38px 26px;border-left:1px solid var(--line-dark);position:relative}
+.stat:first-child{padding-right:0}
+.stat:last-child{border-left:0}
+.stat .n{font-family:var(--display);font-size:46px;font-weight:700;line-height:1;color:var(--lime-hi);letter-spacing:-.02em}
+.stat .k{font-size:14px;color:rgba(247,244,234,.66);margin-top:9px;font-weight:300}
+.stat .pre{font-size:11.5px;color:rgba(247,244,234,.4);letter-spacing:.12em;margin-bottom:7px}
+
+/* ---------- section furniture ---------- */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:46px}
+.sec-title{font-family:var(--display);font-size:clamp(30px,3.4vw,44px);font-weight:700;line-height:1.22;letter-spacing:-.01em}
+.sec-kicker{
+  font-size:11.5px;letter-spacing:.24em;color:var(--brass);font-weight:600;margin-bottom:12px;
+  display:flex;align-items:center;gap:11px;
+}
+.sec-kicker::before{content:'';width:30px;height:1px;background:var(--brass)}
+.sec-desc{font-size:16.5px;color:var(--muted);max-width:60ch;margin-top:14px;font-weight:300}
+.more{font-size:14.5px;font-weight:600;color:var(--ink-3);white-space:nowrap;display:inline-flex;align-items:center;gap:8px;transition:.25s}
+.more:hover{gap:14px;color:var(--clay)}
+
+/* ---------- AI band ---------- */
+.ai{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.ai::before{
+  content:'';position:absolute;inset:0;opacity:.5;
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(176,141,63,.16) 100%);
+}
+.ai .wrap{position:relative;z-index:2}
+.ai .sec-kicker{color:var(--brass-hi)}
+.ai .sec-kicker::before{background:var(--brass-hi)}
+.ai .sec-desc{color:rgba(247,244,234,.68)}
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:12px}
+.ai-card{
+  border:1px solid var(--line-dark);border-radius:12px;padding:34px 30px 30px;
+  background:linear-gradient(170deg, rgba(247,244,234,.05), rgba(247,244,234,.015));
+  transition:.35s var(--ease);position:relative;overflow:hidden;
+}
+.ai-card::after{
+  content:'';position:absolute;top:0;right:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--brass-hi),transparent);transform:scaleX(0);transform-origin:right;
+  transition:transform .5s var(--ease);
+}
+.ai-card:hover{transform:translateY(-6px);border-color:rgba(217,180,94,.4);background:linear-gradient(170deg, rgba(247,244,234,.09), rgba(247,244,234,.02))}
+.ai-card:hover::after{transform:scaleX(1)}
+.ai-icn{width:44px;height:44px;margin-bottom:20px;color:var(--brass-hi)}
+.ai-card h3{font-family:var(--display);font-size:25px;font-weight:700;margin-bottom:11px}
+.ai-card p{font-size:15px;color:rgba(247,244,234,.66);font-weight:300;line-height:1.8}
+.badge-new{
+  position:absolute;top:20px;left:20px;font-size:10.5px;letter-spacing:.16em;font-weight:700;
+  color:var(--ink);background:var(--brass-hi);padding:3px 10px;border-radius:99px;
+}
+
+/* ---------- latest studies ---------- */
+.studies{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.study{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px;
+  display:flex;flex-direction:column;gap:12px;transition:.3s var(--ease);position:relative;
+}
+.study::before{
+  content:'';position:absolute;top:22px;right:0;width:3px;height:34px;background:var(--lime);
+  transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease);
+}
+.study:hover{transform:translateY(-4px);box-shadow:0 20px 44px -26px rgba(10,33,22,.34);border-color:var(--paper-3)}
+.study:hover::before{transform:scaleY(1)}
+.study-meta{display:flex;align-items:center;gap:11px;font-size:11.5px;letter-spacing:.08em}
+.tag{padding:3px 11px;border-radius:99px;font-weight:600;font-size:11px}
+.tag-thesis{background:rgba(157,197,58,.2);color:#4A6B14}
+.tag-article{background:rgba(176,141,63,.18);color:#7A5F1F}
+.tag-book{background:rgba(140,74,50,.14);color:var(--clay)}
+.tag-report{background:rgba(27,74,46,.12);color:var(--ink-3)}
+.study-meta .yr{color:var(--muted-2)}
+.study h4{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.5}
+.study .auth{font-size:14px;color:var(--muted);font-weight:300}
+.study .src{font-size:13px;color:var(--muted-2);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.ft{display:inline-flex;align-items:center;gap:5px;color:#4A6B14;font-weight:600;font-size:12.5px}
+
+/* ---------- tools ---------- */
+.tools{background:var(--paper-2)}
+.tools-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.tool-hero{
+  background:var(--ink);color:var(--paper);border-radius:14px;padding:46px 44px;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+}
+.tool-hero::before{
+  content:'';position:absolute;bottom:-90px;left:-70px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(157,197,58,.3),transparent 68%);
+}
+.tool-hero-in{position:relative;z-index:2}
+.tool-hero h3{font-family:var(--display);font-size:34px;font-weight:700;line-height:1.3;margin-bottom:14px}
+.tool-hero p{font-size:15.5px;color:rgba(247,244,234,.7);font-weight:300;max-width:44ch}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:30px;position:relative;z-index:2}
+.mod{
+  border:1px solid var(--line-dark);border-radius:9px;padding:15px 17px;transition:.28s;cursor:pointer;
+}
+.mod:hover{background:rgba(247,244,234,.07);border-color:rgba(157,197,58,.42)}
+.mod .c{font-family:var(--display);font-size:24px;font-weight:700;color:var(--lime-hi);line-height:1}
+.mod .t{font-size:13.5px;color:rgba(247,244,234,.76);margin-top:6px;line-height:1.6}
+.tool-side{display:flex;flex-direction:column;gap:22px}
+.tool-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px;flex:1;
+  display:flex;flex-direction:column;justify-content:center;transition:.3s var(--ease);
+}
+.tool-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px -28px rgba(10,33,22,.3)}
+.tool-card .kick{font-size:11px;letter-spacing:.2em;color:var(--brass);font-weight:600;margin-bottom:10px}
+.tool-card h4{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.4;margin-bottom:9px}
+.tool-card p{font-size:14.5px;color:var(--muted);font-weight:300;margin-bottom:16px}
+
+/* ---------- capacity ---------- */
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.cap-list{display:flex;flex-direction:column;gap:2px;margin-top:26px}
+.cap-item{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cap-item .no{font-family:var(--display);font-size:19px;font-weight:700;color:var(--brass);flex:none;width:30px}
+.cap-item .tx{font-size:15.5px;color:var(--muted);font-weight:300;line-height:1.7}
+.uni-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.uni{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;
+  transition:.28s var(--ease);
+}
+.uni:hover{border-color:var(--lime);transform:translateY(-3px)}
+.uni .cn{font-size:11.5px;letter-spacing:.14em;color:var(--brass);font-weight:600}
+.uni .un{font-size:15px;font-weight:500;margin-top:5px;line-height:1.5}
+
+/* ---------- newsletter ---------- */
+.news{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.news::before{
+  content:'';position:absolute;inset:0;opacity:.14;
+  background:radial-gradient(circle at 78% 30%, rgba(157,197,58,.6), transparent 48%);
+}
+.news .wrap{position:relative;z-index:2}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.news .sec-kicker{color:var(--lime-hi)}
+.news .sec-kicker::before{background:var(--lime-hi)}
+.issue{
+  border:1px solid var(--line-dark);border-radius:12px;padding:30px 32px;margin-top:28px;
+  background:linear-gradient(170deg,rgba(247,244,234,.06),rgba(247,244,234,.015));
+}
+.issue .q{font-size:12px;letter-spacing:.18em;color:var(--lime-hi);font-weight:600}
+.issue h4{font-family:var(--display);font-size:27px;font-weight:700;margin:9px 0 8px;line-height:1.4}
+.issue p{font-size:14.5px;color:rgba(247,244,234,.62);font-weight:300}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.archive a{
+  font-size:12.5px;padding:6px 13px;border-radius:6px;border:1px solid var(--line-dark);
+  color:rgba(247,244,234,.62);transition:.24s;
+}
+.archive a:hover{border-color:var(--lime);color:var(--lime-hi)}
+.sub-form{background:rgba(247,244,234,.05);border:1px solid var(--line-dark);border-radius:14px;padding:38px 36px}
+.sub-form h3{font-family:var(--display);font-size:29px;font-weight:700;margin-bottom:8px}
+.sub-form>p{font-size:14.5px;color:rgba(247,244,234,.62);font-weight:300;margin-bottom:24px}
+.field{margin-bottom:13px}
+.field input,.field select{
+  width:100%;padding:15px 18px;border-radius:8px;border:1px solid rgba(247,244,234,.18);
+  background:rgba(10,33,22,.35);color:var(--paper);font-family:var(--body);font-size:15px;outline:0;transition:.25s;
+}
+.field input::placeholder{color:rgba(247,244,234,.34)}
+.field input:focus,.field select:focus{border-color:var(--lime);background:rgba(10,33,22,.55)}
+.field select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F4EA' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 16px center;background-size:17px;}
+.sub-btn{width:100%;justify-content:center;margin-top:8px}
+.consent{font-size:12.5px;color:rgba(247,244,234,.4);margin-top:14px;font-weight:300;line-height:1.7}
+
+/* ---------- audience split ---------- */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.aud-card{
+  border:1px solid var(--line);border-radius:12px;padding:36px 32px;background:#fff;
+  transition:.34s var(--ease);position:relative;overflow:hidden;
+}
+.aud-card::after{
+  content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--lime);
+  transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease);
+}
+.aud-card:hover{transform:translateY(-6px);box-shadow:0 26px 54px -30px rgba(10,33,22,.32)}
+.aud-card:hover::after{transform:scaleX(1)}
+.aud-card .ic{width:38px;height:38px;color:var(--ink-3);margin-bottom:18px}
+.aud-card h4{font-family:var(--display);font-size:25px;font-weight:700;margin-bottom:10px}
+.aud-card p{font-size:15px;color:var(--muted);font-weight:300;margin-bottom:18px;line-height:1.8}
+.aud-link{font-size:14px;font-weight:600;color:var(--ink-3);display:inline-flex;align-items:center;gap:7px;transition:.25s}
+.aud-card:hover .aud-link{gap:13px}
+
+/* ---------- partners ---------- */
+.partners{background:var(--paper-2);padding:72px 0}
+.p-title{text-align:center;font-size:12px;letter-spacing:.24em;color:var(--muted-2);font-weight:600;margin-bottom:34px}
+.p-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px}
+.p-item{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:15px 26px;
+  font-size:14px;color:var(--muted);font-weight:500;transition:.28s;
+}
+.p-item:hover{border-color:var(--ink-3);color:var(--ink);transform:translateY(-3px)}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:rgba(247,244,234,.6);padding:78px 0 0;font-size:14.5px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:44px;padding-bottom:56px;border-bottom:1px solid var(--line-dark)}
+.f-brand .brand{margin-bottom:20px}
+.f-brand p{font-size:14.5px;font-weight:300;line-height:1.85;max-width:34ch;color:rgba(247,244,234,.56)}
+.f-col h5{color:var(--paper);font-size:12px;letter-spacing:.18em;font-weight:600;margin-bottom:18px}
+.f-col a{display:block;padding:5px 0;font-size:14px;font-weight:300;transition:.22s}
+.f-col a:hover{color:var(--lime-hi);transform:translateX(-4px)}
+.f-bottom{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 0;flex-wrap:wrap}
+.f-contact{font-size:13.5px;font-weight:300;line-height:1.8;color:rgba(247,244,234,.5)}
+.socials{display:flex;gap:10px}
+.socials a{
+  width:38px;height:38px;border:1px solid var(--line-dark);border-radius:8px;
+  display:grid;place-items:center;transition:.26s;
+}
+.socials a:hover{background:var(--lime);border-color:var(--lime);color:var(--ink);transform:translateY(-3px)}
+.socials svg{width:17px;height:17px}
+.copy{border-top:1px solid var(--line-dark);padding:22px 0;font-size:12.5px;color:rgba(247,244,234,.36);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .ai-grid{grid-template-columns:1fr}
+  .tools-grid,.cap,.news-grid{grid-template-columns:1fr;gap:34px}
+  .aud{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr 1fr 1fr;gap:34px}
+  nav.main{display:none}
+}
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  section{padding:64px 0}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat{border-left:0;border-bottom:1px solid var(--line-dark);padding:26px 18px}
+  .studies{grid-template-columns:1fr}
+  .modules,.uni-grid{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:18px}
+  .hero-t br{display:none}
+  .search-box{flex-direction:column}
+  .search-box button{padding:17px;justify-content:center}
+  .f-top{grid-template-columns:1fr 1fr}
+  .util .util-l span.hide-m{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ utility ============ -->
+<div class="util">
+  <div class="wrap">
+    <div class="util-l">
+      <a href="#" class="lang">English</a>
+      <span class="hide-m">شبكة المعلومات العربية التربوية</span>
+    </div>
+    <div class="util-r">
+      <a href="#">تسجيل الدخول</a>
+      <a href="#" class="pill">أنشئ حساباً مجانياً</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ header ============ -->
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOkAAABNCAYAAABDukMbAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI2LTA4LTI3VDAwOjQyOjEwKzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNi0wOC0yN1QwMDo0MzozOCswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNi0wOC0yN1QwMDo0MzozOCswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDoxNDlhOGQ2MS1jYjg4LTBjNGUtODVkMS1jNTk1MDEyZDNiNzYiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo4YzY1NTdhZC05OTVjLTRhNDYtYTIyYS0wNjVhYjcwMTM3ZWEiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo5MGQ5MmZmYS04N2MxLWExNGYtODdkNS0xNzcxMTMzZTY5ZjEiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjkwZDkyZmZhLTg3YzEtYTE0Zi04N2Q1LTE3NzExMzNlNjlmMSIgc3RFdnQ6d2hlbj0iMjAyNi0wOC0yN1QwMDo0MjoxMCswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjAgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoxNDlhOGQ2MS1jYjg4LTBjNGUtODVkMS1jNTk1MDEyZDNiNzYiIHN0RXZ0OndoZW49IjIwMjYtMDgtMjdUMDA6NDM6MzgrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMS4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz52W86wAAAPsElEQVR4nO2dwXHbPBbH/8l8M9Tt41awdAWhuQWEHhUQuYLIJx0jVxC7AitH7sVKBWYK4JpfAwq/CsKtYHkUT9kDHiWIBECAIiXaxm/GYxsE8CAIjwAeHoB3v3//hsViGS9/nLsAAPDu3btzF8EyEqIkcAEsAXwC4FNwDuA7gNViuikGkrsE8PkUMukzfgUwA+BRcAbgBy+v6kDfjaEntUpqAXaN9xl7RalTALhaTDfZS5UZJYFP8lxJlAzA9WK6ySvdfN+HYIulJ1TKArCG/UyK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" alt="شمعة — شبكة المعلومات العربية التربوية">
+    </a>
+    <nav class="main">
+      <a href="#" class="on">قاعدة المعرفة</a>
+      <a href="#tools">أدوات الباحث</a>
+      <a href="#periodicals">الدوريات</a>
+      <a href="#capacity">تطوير القدرات</a>
+      <a href="#about">عن شمعة</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ hero ============ -->
+<div class="hero">
+  <svg class="hero-graph" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- edges: hub to ring -->
+    <path class="edge" d="M300 300 L182 208"/>
+    <path class="edge slow" d="M300 300 L424 192"/>
+    <path class="edge" d="M300 300 L156 382"/>
+    <path class="edge slow" d="M300 300 L432 398"/>
+    <path class="edge" d="M300 300 L300 126"/>
+    <path class="edge slow" d="M300 300 L296 478"/>
+    <path class="edge" d="M300 300 L98 292"/>
+    <path class="edge slow" d="M300 300 L506 302"/>
+    <!-- edges: ring to outer -->
+    <path class="edge faint slow" d="M182 208 L224 66"/>
+    <path class="edge faint" d="M424 192 L522 138"/>
+    <path class="edge faint slow" d="M156 382 L86 468"/>
+    <path class="edge faint" d="M432 398 L552 442"/>
+    <path class="edge faint slow" d="M296 478 L398 540"/>
+    <path class="edge faint" d="M98 292 L40 196"/>
+    <!-- cross links -->
+    <path class="edge faint slow" d="M182 208 L300 126"/>
+    <path class="edge faint" d="M424 192 L506 302"/>
+    <path class="edge faint slow" d="M156 382 L296 478"/>
+    <path class="edge faint" d="M432 398 L506 302"/>
+    <path class="edge faint slow" d="M98 292 L156 382"/>
+    <path class="edge faint" d="M182 208 L98 292"/>
+
+    <!-- hub -->
+    <circle class="ring" cx="300" cy="300" r="26"/>
+    <circle class="ring" cx="300" cy="300" r="40" opacity=".22"/>
+    <circle class="node" cx="300" cy="300" r="9" style="animation-delay:0s"/>
+
+    <!-- primary ring nodes -->
+    <circle class="node" cx="182" cy="208" r="6" style="animation-delay:.4s"/>
+    <circle class="node" cx="424" cy="192" r="6.5" style="animation-delay:.9s"/>
+    <circle class="node" cx="156" cy="382" r="5.5" style="animation-delay:1.4s"/>
+    <circle class="node" cx="432" cy="398" r="6" style="animation-delay:1.9s"/>
+    <circle class="node" cx="300" cy="126" r="5" style="animation-delay:2.4s"/>
+    <circle class="node" cx="296" cy="478" r="6.5" style="animation-delay:2.9s"/>
+    <circle class="node" cx="98"  cy="292" r="5.5" style="animation-delay:3.4s"/>
+    <circle class="node" cx="506" cy="302" r="6" style="animation-delay:3.9s"/>
+
+    <!-- outer / secondary nodes -->
+    <circle class="node b" cx="224" cy="66"  r="4" style="animation-delay:.7s"/>
+    <circle class="node b" cx="522" cy="138" r="4.5" style="animation-delay:1.6s"/>
+    <circle class="node b" cx="86"  cy="468" r="4" style="animation-delay:2.2s"/>
+    <circle class="node b" cx="552" cy="442" r="4.5" style="animation-delay:3.1s"/>
+    <circle class="node b" cx="398" cy="540" r="4" style="animation-delay:4.2s"/>
+    <circle class="node b" cx="40"  cy="196" r="4" style="animation-delay:4.8s"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="dot"></span> خدمات جديدة مدعومة بالذكاء الاصطناعي</div>
+    <h1 class="hero-t rv">أكبر قاعدة معرفة <span class="hl">للبحث التربوي</span><br>في العالم العربي</h1>
+    <p class="hero-sub rv">أطروحات ومقالات وكتب وتقارير من 404 دورية محكّمة في 19 بلداً عربياً. مفهرسة، مصنّفة، وقابلة للبحث بلغتك — مجاناً.</p>
+
+    <div class="search-zone rv">
+      <div class="search-box">
+        <input type="text" placeholder="ابحث بالعنوان، المؤلف، الكلمات المفتاحية، أو اطرح سؤالاً بحثياً…">
+        <button>ابحث في 113,737 دراسة</button>
+      </div>
+      <div class="filters">
+        <span class="lbl">نوع الوثيقة</span>
+        <button class="chip on">الكل</button>
+        <button class="chip">أطروحة</button>
+        <button class="chip">مقال</button>
+        <button class="chip">كتاب</button>
+        <button class="chip">فصل</button>
+        <button class="chip">تقرير</button>
+        <button class="chip">نصوص كاملة فقط</button>
+      </div>
+      <a href="#" class="adv">البحث المتقدّم — حسب البلد، السنة، الدورية، المنهجية</a>
+    </div>
+
+    <div class="hero-acts rv">
+      <a href="#" class="btn btn-solid">أضف دراستك إلى شمعة</a>
+      <a href="#" class="btn btn-ghost">اطلب مساعدة من فريق التوثيق</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ stats ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="pre">أكثر من</div><div class="n">113,737</div><div class="k">دراسة موثّقة ومفهرسة</div></div>
+    <div class="stat"><div class="pre">من</div><div class="n">404</div><div class="k">دورية تربوية محكّمة</div></div>
+    <div class="stat"><div class="pre">حوالي</div><div class="n">75%</div><div class="k">متاحة بنصوصها الكاملة</div></div>
+    <div class="stat"><div class="pre">في</div><div class="n">19</div><div class="k">بلداً عربياً</div></div>
+  </div>
+</div>
+
+<!-- ============ AI services ============ -->
+<section class="ai" id="ai">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">ما الجديد في شمعة</div>
+        <h2 class="sec-title">من قاعدة بيانات<br>إلى قاعدة معرفة</h2>
+        <p class="sec-desc">لم تعد شمعة تكتفي بحفظ الدراسات وفهرستها. الخدمات الجديدة تساعدك على فهم ما بداخلها، وربط ما يتفرّق منها، والوصول إلى ما تحتاجه فعلاً في وقت أقصر.</p>
+      </div>
+      <a href="#" class="more">تعرّف على الخدمات ←</a>
+    </div>
+
+    <div class="ai-grid">
+      <div class="ai-card rv">
+        <span class="badge-new">جديد</span>
+        <svg class="ai-icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8.5 11h5M11 8.5v5"/>
+        </svg>
+        <h3>البحث الدلالي</h3>
+        <p>اكتب سؤالك البحثي بلغة طبيعية بدل الكلمات المفتاحية. تفهم شمعة المعنى وتعيد لك الدراسات ذات الصلة حتى لو اختلفت مصطلحاتها عن مصطلحاتك.</p>
+      </div>
+      <div class="ai-card rv">
+        <span class="badge-new">جديد</span>
+        <svg class="ai-icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>
+        </svg>
+        <h3>ملخّصات ذكية</h3>
+        <p>ملخّص تنفيذي لكل دراسة يوضّح السؤال البحثي والمنهجية وأبرز النتائج، ليساعدك على تقييم صلة الدراسة بموضوعك قبل قراءتها كاملة.</p>
+      </div>
+      <div class="ai-card rv">
+        <span class="badge-new">جديد</span>
+        <svg class="ai-icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="17.5" r="2.6"/>
+          <path d="M7.6 9.2l3 6M16.4 9.2l-3 6M8.6 7h6.8"/>
+        </svg>
+        <h3>خرائط الموضوعات</h3>
+        <p>اكتشف كيف تتصل الدراسات ببعضها: الاتجاهات البحثية في موضوعك، الفجوات غير المطروقة، والباحثون الأكثر إنتاجاً في المجال عبر البلدان العربية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ latest additions ============ -->
+<section id="latest">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">تحديث مستمر</div>
+        <h2 class="sec-title">آخر ما أُضيف إلى شمعة</h2>
+        <p class="sec-desc">يوثّق فريق شمعة الدراسات التربوية العربية أولاً بأول من الدوريات المحكّمة والجامعات ومراكز البحث.</p>
+      </div>
+      <a href="#" class="more">تصفّح كل الإضافات ←</a>
+    </div>
+
+    <div class="studies">
+      <a href="#" class="study rv">
+        <div class="study-meta"><span class="tag tag-thesis">أطروحة دكتوراه</span><span class="yr">2026</span><span class="ft">◆ نص كامل</span></div>
+        <h4>أثر التعلّم المدمج في تنمية مهارات التفكير الناقد لدى طلبة المرحلة الثانوية</h4>
+        <div class="auth">نموذج توضيحي · اسم الباحث · جامعة عربية</div>
+        <div class="src">كلية التربية · الأردن · 2026</div>
+      </a>
+      <a href="#" class="study rv">
+        <div class="study-meta"><span class="tag tag-article">مقال محكّم</span><span class="yr">2026</span><span class="ft">◆ نص كامل</span></div>
+        <h4>تصوّرات المعلّمين لاستخدام أدوات الذكاء الاصطناعي في تقييم أداء الطلبة</h4>
+        <div class="auth">نموذج توضيحي · اسم الباحث · اسم المؤسسة</div>
+        <div class="src">المجلة العربية للتربية · مج 46 · ع 1</div>
+      </a>
+      <a href="#" class="study rv">
+        <div class="study-meta"><span class="tag tag-report">تقرير</span><span class="yr">2025</span></div>
+        <h4>واقع التعليم في حالات الطوارئ: مراجعة منهجية للدراسات العربية 2015–2024</h4>
+        <div class="auth">نموذج توضيحي · جهة بحثية</div>
+        <div class="src">مركز بحثي إقليمي · لبنان · 2025</div>
+      </a>
+      <a href="#" class="study rv">
+        <div class="study-meta"><span class="tag tag-book">فصل من كتاب</span><span class="yr">2025</span><span class="ft">◆ نص كامل</span></div>
+        <h4>إعداد معلّم المرحلة الأساسية بين متطلّبات السياسة التعليمية وواقع الممارسة</h4>
+        <div class="auth">نموذج توضيحي · اسم المؤلف</div>
+        <div class="src">دار نشر أكاديمية · القاهرة · 2025</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ researcher tools ============ -->
+<section class="tools" id="tools">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">مجاناً وبلا تسجيل</div>
+        <h2 class="sec-title">أدوات الباحث</h2>
+        <p class="sec-desc">29 فيديو تدريبياً وأدلّة عملية أنتجتها شمعة لطلبة الدراسات العليا والباحثين المبتدئين في كليات التربية.</p>
+      </div>
+      <a href="#" class="more">كل الأدوات ←</a>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-hero rv">
+        <div class="tool-hero-in">
+          <h3>فيديوهات إرشادية<br>في منهجية البحث والتوثيق</h3>
+          <p>أربع وحدات متدرّجة تأخذك من البحث في قواعد المعلومات إلى الاستشهاد المرجعي وصياغة الملخّصات وحقوق المؤلف.</p>
+        </div>
+        <div class="modules">
+          <div class="mod"><div class="c">10</div><div class="t">البحث في مصادر المعلومات التربوية</div></div>
+          <div class="mod"><div class="c">10</div><div class="t">الاستشهاد المرجعي والتوثيق</div></div>
+          <div class="mod"><div class="c">04</div><div class="t">صياغة الملخّصات والكلمات المفتاحية</div></div>
+          <div class="mod"><div class="c">05</div><div class="t">الملكية الفكرية وحقوق المؤلف</div></div>
+        </div>
+      </div>
+
+      <div class="tool-side">
+        <div class="tool-card rv">
+          <div class="kick">دليل · PDF</div>
+          <h4>دليل صياغة الأطروحات والرسائل الجامعية العربية</h4>
+          <p>الإصدار السابع من نظام APA، مُكيّفاً للغة العربية وأعراف النشر الأكاديمي في المنطقة.</p>
+          <div><a href="#" class="btn btn-line">تحميل الدليل</a></div>
+        </div>
+        <div class="tool-card rv">
+          <div class="kick">دليل · PDF</div>
+          <h4>قواعد النشر في المجلات التربوية العربية</h4>
+          <p>مرجع لرؤساء التحرير والباحثين في معايير التحكيم وسياسات النشر في الدوريات العربية.</p>
+          <div><a href="#" class="btn btn-line">تحميل الدليل</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ audiences ============ -->
+<section id="periodicals">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">شارك في بناء المعرفة</div>
+        <h2 class="sec-title">شمعة تُبنى بمن يستخدمها</h2>
+      </div>
+    </div>
+
+    <div class="aud">
+      <div class="aud-card rv">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 3L3 7.5 12 12l9-4.5L12 3z"/><path d="M6 10v5.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V10"/>
+        </svg>
+        <h4>للباحثين وطلبة الدراسات العليا</h4>
+        <p>أضف أطروحتك أو مقالك إلى شمعة ليصل إلى الباحثين في 19 بلداً عربياً، مع صفحة دائمة وبيانات استشهاد جاهزة.</p>
+        <span class="aud-link">أضف دراستك ←</span>
+      </div>
+      <div class="aud-card rv">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6M7 12h10M7 16h8"/>
+        </svg>
+        <h4>لهيئات تحرير الدوريات</h4>
+        <p>سجّل دوريتك في شمعة لتُفهرس أعدادها وتصبح مقالاتها قابلة للاكتشاف والاستشهاد ضمن قاعدة المعرفة.</p>
+        <span class="aud-link">أضف دوريتك ←</span>
+      </div>
+      <div class="aud-card rv">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>
+        </svg>
+        <h4>للجامعات والمؤسسات</h4>
+        <p>ورش تدريبية لطلبة الدراسات العليا في كليات التربية، وحزمة تدريب المدرّبين لأمناء المكتبات في جامعتك.</p>
+        <span class="aud-link">اطلب ورشة ←</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ capacity building ============ -->
+<section class="tools" id="capacity">
+  <div class="wrap">
+    <div class="cap">
+      <div class="rv">
+        <div class="sec-kicker">بالشراكة مع اليونسكو</div>
+        <h2 class="sec-title">تطوير القدرات البحثية<br>في كليات التربية</h2>
+        <p class="sec-desc">مشروع يستهدف طلبة الماجستير والدكتوراه في بداية مسارهم البحثي، ويُنفَّذ داخل الجامعات العربية بالتعاون مع كليات التربية ومكتباتها.</p>
+        <div class="cap-list">
+          <div class="cap-item"><div class="no">01</div><div class="tx">اختيار قواعد المعلومات المناسبة والبحث عن المراجع ذات الصلة بالأطروحة</div></div>
+          <div class="cap-item"><div class="no">02</div><div class="tx">الاستشهاد بالمصادر وإعداد قوائم المراجع وفق نظام توثيق موحّد</div></div>
+          <div class="cap-item"><div class="no">03</div><div class="tx">الإعداد لمراجعة الأدبيات وكتابتها</div></div>
+          <div class="cap-item"><div class="no">04</div><div class="tx">صياغة ملخّص الأطروحة واختيار الكلمات المفتاحية الدالّة</div></div>
+          <div class="cap-item"><div class="no">05</div><div class="tx">حقوق المؤلف والملكية الفكرية وتجنّب الانتحال العلمي</div></div>
+        </div>
+        <div style="margin-top:30px"><a href="#" class="btn btn-dark">استضف ورشة في جامعتك</a></div>
+      </div>
+
+      <div class="rv">
+        <div style="font-size:11.5px;letter-spacing:.22em;color:var(--brass);font-weight:600;margin-bottom:18px">الجامعات المشاركة</div>
+        <div class="uni-grid">
+          <div class="uni"><div class="cn">لبنان</div><div class="un">الجامعة اللبنانية</div></div>
+          <div class="uni"><div class="cn">لبنان</div><div class="un">جامعة الروح القدس — الأنطونية</div></div>
+          <div class="uni"><div class="cn">الإمارات</div><div class="un">جامعة الإمارات العربية المتحدة</div></div>
+          <div class="uni"><div class="cn">عُمان</div><div class="un">جامعة السلطان قابوس</div></div>
+          <div class="uni"><div class="cn">مصر</div><div class="un">جامعة القاهرة — كلية الدراسات العليا للتربية</div></div>
+          <div class="uni"><div class="cn">الكويت</div><div class="un">جامعة الكويت — كلية التربية</div></div>
+          <div class="uni"><div class="cn">الأردن</div><div class="un">جامعة آل البيت</div></div>
+          <div class="uni"><div class="cn">المغرب</div><div class="un">جامعة محمد الخامس — كلية علوم التربية</div></div>
+        </div>
+        <div style="margin-top:22px;font-size:13.5px;color:var(--muted-2);font-weight:300">تُمنح في ختام كل ورشة «جائزة شمعة» لأفضل مشارك، وتشمل تغطية رسوم المشاركة في مؤتمر تربوي إقليمي.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ newsletter ============ -->
+<section class="news" id="newsletter">
+  <div class="wrap">
+    <div class="news-grid">
+      <div class="rv">
+        <div class="sec-kicker">تصدر كل ثلاثة أشهر</div>
+        <h2 class="sec-title">النشرة الإلكترونية</h2>
+        <p class="sec-desc" style="color:rgba(247,244,234,.68)">أبرز الدراسات المضافة، أكثر الموضوعات بحثاً، وأخبار البحث التربوي في المنطقة العربية.</p>
+
+        <div class="issue">
+          <div class="q">العدد الأحدث · الفصل الأول 2026</div>
+          <h4>عيد فطر سعيد… وأمنية بالسلام</h4>
+          <p>مختارات من أحدث ما أُضيف إلى شمعة، وأخبار المشاريع البحثية الجارية.</p>
+          <div style="margin-top:18px"><a href="#" class="btn btn-solid">اقرأ العدد</a></div>
+        </div>
+
+        <div class="archive">
+          <a href="#">الفصل الرابع 2025</a>
+          <a href="#">الفصل الثالث 2025</a>
+          <a href="#">الفصل الثاني 2025</a>
+          <a href="#">الفصل الأول 2025</a>
+          <a href="#">الأرشيف الكامل ←</a>
+        </div>
+      </div>
+
+      <div class="sub-form rv">
+        <h3>اشترك في النشرة</h3>
+        <p>انضم إلى الباحثين وأمناء المكتبات وأعضاء هيئات التحرير الذين يتابعون شمعة.</p>
+        <div class="field"><input type="text" placeholder="الاسم الكامل"></div>
+        <div class="field"><input type="email" placeholder="البريد الإلكتروني"></div>
+        <div class="field">
+          <select>
+            <option>البلد</option>
+            <option>لبنان</option><option>الأردن</option><option>مصر</option>
+            <option>المملكة العربية السعودية</option><option>الإمارات العربية المتحدة</option>
+            <option>الكويت</option><option>عُمان</option><option>المغرب</option>
+            <option>تونس</option><option>الجزائر</option><option>العراق</option>
+            <option>فلسطين</option><option>قطر</option><option>البحرين</option>
+            <option>السودان</option><option>اليمن</option><option>ليبيا</option>
+            <option>موريتانيا</option><option>الصومال</option><option>بلد آخر</option>
+          </select>
+        </div>
+        <div class="field">
+          <select>
+            <option>صفتك</option>
+            <option>طالب دراسات عليا</option><option>باحث / أكاديمي</option>
+            <option>عضو هيئة تحرير</option><option>أمين مكتبة</option>
+            <option>صانع سياسات تربوية</option><option>أخرى</option>
+          </select>
+        </div>
+        <a href="#" class="btn btn-solid sub-btn">اشترك مجاناً</a>
+        <div class="consent">تصلك أربع رسائل في السنة. يمكنك إلغاء الاشتراك في أي وقت، ولا نشارك بريدك مع أي جهة.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ partners ============ -->
+<div class="partners">
+  <div class="wrap">
+    <div class="p-title">بدعم من</div>
+    <div class="p-row">
+      <div class="p-item">اليونسكو</div>
+      <div class="p-item">مؤسسة الكويت للتقدّم العلمي</div>
+      <div class="p-item">مؤسسة فورد</div>
+      <div class="p-item">الصندوق العربي للإنماء الاقتصادي والاجتماعي</div>
+      <div class="p-item">مؤسسة الفكر العربي</div>
+      <div class="p-item">الهيئة اللبنانية للعلوم التربوية</div>
+      <div class="p-item">مكتب اليونسكو الإقليمي — بيروت</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ footer ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="#" class="brand">
+      <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOkAAABNCAYAAABDukMbAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI2LTA4LTI3VDAwOjQyOjEwKzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNi0wOC0yN1QwMDo0MzozOCswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNi0wOC0yN1QwMDo0MzozOCswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDoxNDlhOGQ2MS1jYjg4LTBjNGUtODVkMS1jNTk1MDEyZDNiNzYiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo4YzY1NTdhZC05OTVjLTRhNDYtYTIyYS0wNjVhYjcwMTM3ZWEiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo5MGQ5MmZmYS04N2MxLWExNGYtODdkNS0xNzcxMTMzZTY5ZjEiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjkwZDkyZmZhLTg3YzEtYTE0Zi04N2Q1LTE3NzExMzNlNjlmMSIgc3RFdnQ6d2hlbj0iMjAyNi0wOC0yN1QwMDo0MjoxMCswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjAgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoxNDlhOGQ2MS1jYjg4LTBjNGUtODVkMS1jNTk1MDEyZDNiNzYiIHN0RXZ0OndoZW49IjIwMjYtMDgtMjdUMDA6NDM6MzgrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMS4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz52W86wAAAPsElEQVR4nO2dwXHbPBbH/8l8M9Tt41awdAWhuQWEHhUQuYLIJx0jVxC7AitH7sVKBWYK4JpfAwq/CsKtYHkUT9kDHiWIBECAIiXaxm/GYxsE8CAIjwAeHoB3v3//hsViGS9/nLsAAPDu3btzF8EyEqIkcAEsAXwC4FNwDuA7gNViuikGkrsE8PkUMukzfgUwA+BRcAbgBy+v6kDfjaEntUpqAXaN9xl7RalTALhaTDfZS5UZJYFP8lxJlAzA9WK6ySvdfN+HYIulJ1TKArCG/UyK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" alt="شمعة — شبكة المعلومات العربية التربوية">
+    </a>
+        <p>شبكة المعلومات العربية التربوية. قاعدة معرفة مفتوحة توثّق البحث التربوي العربي وتتيحه للباحثين وصنّاع السياسات في المنطقة.</p>
+      </div>
+
+      <div class="f-col">
+        <h5>ما هي شمعة</h5>
+        <a href="#">الرسالة والرؤية والأهداف</a>
+        <a href="#">كلمة الرئيس</a>
+        <a href="#">المؤسسون</a>
+        <a href="#">مجلس الأمناء</a>
+        <a href="#">المديرة التنفيذية</a>
+        <a href="#">مجتمع شمعة</a>
+        <a href="#">سيرة شمعة</a>
+      </div>
+
+      <div class="f-col">
+        <h5>قاعدة المعرفة</h5>
+        <a href="#">البحث المتقدّم</a>
+        <a href="#">آخر الإضافات</a>
+        <a href="#">لائحة الدوريات</a>
+        <a href="#">المكنز</a>
+        <a href="#">أضف دراستك</a>
+        <a href="#">أضف دورية</a>
+      </div>
+
+      <div class="f-col">
+        <h5>أدوات الباحث</h5>
+        <a href="#">الفيديوهات الإرشادية</a>
+        <a href="#">دليل صياغة الأطروحات</a>
+        <a href="#">قواعد النشر</a>
+        <a href="#">دليل البحث التربوي</a>
+        <a href="#">مقالات حول البحث التربوي</a>
+        <a href="#">طلب المساعدة</a>
+      </div>
+
+      <div class="f-col">
+        <h5>النشاطات والمنشورات</h5>
+        <a href="#">تطوير القدرات البحثية</a>
+        <a href="#">إنتاج المعرفة</a>
+        <a href="#">معايير التحكيم في الدوريات</a>
+        <a href="#">النشرة الإلكترونية</a>
+        <a href="#">التقارير السنوية</a>
+        <a href="#">شمعة في الإعلام</a>
+        <a href="#">الشركاء والمانحون</a>
+        <a href="#">إدعم شمعة</a>
+        <a href="#">التحق بفريق شمعة</a>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <div class="f-contact">
+        بوينت A تاور، ط. 10، شارع مارغريت ماري، المتحف، الأشرفية — بيروت، لبنان<br>
+        هاتف: 560 611 1 961+ &nbsp;·&nbsp; البريد الإلكتروني: shamaa@shamaa.org
+      </div>
+      <div class="socials">
+        <a href="#" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+        <a href="#" aria-label="لينكدإن"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 9h3v12H3V9zm6 0h3v1.7c.6-1 1.7-2 3.5-2 2.7 0 4.5 1.8 4.5 5V21h-3v-6.5c0-1.7-.8-2.7-2.2-2.7-1.3 0-2.1.9-2.4 1.8-.1.3-.1.7-.1 1.1V21H9V9z"/></svg></a>
+        <a href="#" aria-label="إكس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6l-4.7-6.1L5.5 21h-3l7-8L2.6 3h6.2l4.2 5.6L17.5 3zm-1 16h1.7L7.6 4.8H5.8L16.5 19z"/></svg></a>
+        <a href="#" aria-label="يوتيوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3-.4-4.4c-.2-.8-.9-1.4-1.7-1.6C18.4 5.6 12 5.6 12 5.6s-6.4 0-7.9.4c-.8.2-1.5.8-1.7 1.6C2 9 2 12 2 12s0 3 .4 4.4c.2.8.9 1.4 1.7 1.6 1.5.4 7.9.4 7.9.4s6.4 0 7.9-.4c.8-.2 1.5-.8 1.7-1.6.4-1.4.4-4.4.4-4.4zM10 15V9l5.2 3L10 15z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="copy">
+      <div>© 2026 شمعة — جميع الحقوق محفوظة</div>
+      <div>نموذج تصميم مقترح غير رسمي · لا يتبع لشمعة · إعداد محمد مرتضى</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// staggered reveal
+const els=[...document.querySelectorAll('.rv')];
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const sibs=[...e.target.parentElement.querySelectorAll('.rv')];
+      const i=Math.max(0,sibs.indexOf(e.target));
+      e.target.style.transitionDelay=(i*90)+'ms';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+els.forEach(el=>io.observe(el));
+
+// hero reveals immediately, staggered
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.hero .rv').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('in'), 120+i*130);
+  });
+});
+
+// filter chips
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    if(c.textContent.trim()==='نصوص كاملة فقط'){c.classList.toggle('on');return;}
+    document.querySelectorAll('.chip').forEach(x=>{
+      if(x.textContent.trim()!=='نصوص كاملة فقط') x.classList.remove('on');
+    });
+    c.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
